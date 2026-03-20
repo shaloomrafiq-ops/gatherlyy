@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gatherly — Christian Events & Jobs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pearl:      #FAF8F3;
+    --ivory:      #F5F0E8;
+    --warm-white: #FDFBF7;
+    --champagne:  #C8A96A;
+    --champ-lt:   #DFC08A;
+    --champ-pale: #F0E4CA;
+    --emerald:    #0F2B1F;
+    --emerald-mid:#1A3D2B;
+    --emerald-lt: #234D37;
+    --rose-gold:  #B87B5A;
+    --ink:        #1A1610;
+    --ink-mid:    #3D3020;
+    --ink-soft:   #7A6A55;
+    --border:     rgba(200,169,106,0.2);
+    --shadow:     0 4px 32px rgba(15,43,31,0.10);
+    --shadow-lg:  0 16px 60px rgba(15,43,31,0.18);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--pearl); color: var(--ink); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 18px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(250,248,243,0.92); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700; color: var(--emerald); letter-spacing: -0.5px; }
+  .nav-logo span { color: var(--champagne); }
+  .nav-links { display: flex; gap: 36px; align-items: center; }
+  .nav-links a { text-decoration: none; color: var(--ink-soft); font-size: 14px; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--champagne); }
+  .nav-cta { background: var(--emerald) !important; color: var(--champ-pale) !important; padding: 10px 24px; border-radius: 6px; font-weight: 600 !important; }
+  .nav-cta:hover { color: var(--champ-lt) !important; }
+
+  .hero {
+    min-height: 100vh; padding: 140px 60px 80px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 55% 70% at 85% 40%, rgba(200,169,106,0.1) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 50% at 5% 90%, rgba(15,43,31,0.05) 0%, transparent 55%),
+      radial-gradient(ellipse 30% 40% at 50% 10%, rgba(184,123,90,0.05) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(200,169,106,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,169,106,0.045) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(200,169,106,0.12); border: 1px solid rgba(200,169,106,0.25);
+    padding: 6px 16px; border-radius: 100px;
+    font-size: 11px; font-weight: 600; color: var(--champagne); letter-spacing: 1.5px; text-transform: uppercase;
+    margin-bottom: 24px; animation: fadeUp 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(46px, 5vw, 70px); font-weight: 700; line-height: 1.06;
+    color: var(--emerald); margin-bottom: 16px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 em { font-style: italic; color: var(--champagne); display: block; }
+  .hero-student-line {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 13px; color: var(--ink-soft); margin-bottom: 20px;
+    font-weight: 400; animation: fadeUp 0.6s 0.15s ease both;
+  }
+  .hero-student-line::before { content: '✦'; color: var(--champagne); font-size: 9px; }
+  .hero-sub { font-size: 16px; line-height: 1.75; color: var(--ink-mid); max-width: 500px; margin-bottom: 40px; font-weight: 300; animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeUp 0.6s 0.3s ease both; }
+  .btn-primary { background: var(--emerald); color: var(--champ-pale); padding: 14px 32px; border-radius: 6px; font-size: 15px; font-weight: 600; text-decoration: none; border: none; cursor: pointer; transition: all 0.2s; }
+  .btn-primary:hover { background: var(--emerald-mid); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(15,43,31,0.25); }
+  .btn-outline { background: transparent; color: var(--emerald); padding: 14px 32px; border-radius: 6px; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1.5px solid rgba(15,43,31,0.22); transition: all 0.2s; }
+  .btn-outline:hover { border-color: var(--champagne); color: var(--champagne); transform: translateY(-2px); }
+  .hero-stats { display: flex; gap: 40px; margin-top: 52px; animation: fadeUp 0.6s 0.4s ease both; }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 700; color: var(--emerald); line-height: 1; }
+  .stat-num span { color: var(--champagne); }
+  .stat-label { font-size: 11px; color: var(--ink-soft); font-weight: 500; margin-top: 4px; letter-spacing: 0.8px; text-transform: uppercase; }
+
+  .hero-visual { position: relative; animation: fadeIn 0.8s 0.2s ease both; }
+  .hero-card-stack { position: relative; height: 480px; }
+  .hcard { position: absolute; background: var(--warm-white); border-radius: 16px; padding: 24px; box-shadow: var(--shadow-lg); border: 1px solid var(--border); }
+  .hcard-main { width: 340px; left: 0; top: 40px; animation: float 4s ease-in-out infinite; }
+  .hcard-job  { width: 280px; right: 0; top: 10px; animation: float 4s 1.5s ease-in-out infinite; }
+  .hcard-mini { width: 220px; left: 30px; bottom: 20px; animation: float 4s 0.8s ease-in-out infinite; }
+  .card-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 100px; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 14px; }
+  .badge-event { background: rgba(200,169,106,0.14); color: var(--champagne); }
+  .badge-job   { background: rgba(15,43,31,0.08); color: var(--emerald); }
+  .badge-new   { background: rgba(184,123,90,0.1); color: var(--rose-gold); }
+  .card-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .hcard h4 { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 700; color: var(--emerald); margin-bottom: 6px; line-height: 1.2; }
+  .hcard p { font-size: 13px; color: var(--ink-soft); line-height: 1.55; }
+  .card-meta { display: flex; gap: 16px; margin-top: 14px; font-size: 12px; color: var(--ink-soft); }
+  .card-footer { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .avatar-row { display: flex; }
+  .avatar { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--warm-white); margin-left: -8px; background: linear-gradient(135deg, var(--champagne), var(--rose-gold)); display: flex; align-items: center; justify-content: center; font-size: 10px; color: white; font-weight: 700; }
+  .avatar:first-child { margin-left: 0; }
+  .avatar.b { background: linear-gradient(135deg, var(--emerald), var(--emerald-lt)); }
+  .avatar.c { background: linear-gradient(135deg, var(--ink-soft), var(--emerald)); }
+  .join-btn { background: var(--emerald); color: var(--champ-pale); padding: 7px 16px; border-radius: 6px; font-size: 12px; font-weight: 600; border: none; cursor: pointer; transition: all 0.2s; }
+  .join-btn:hover { background: var(--champagne); color: var(--emerald); }
+  .org-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+  .org-icon { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, var(--emerald), var(--emerald-mid)); display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .org-name { font-size: 12px; font-weight: 600; color: var(--ink); }
+  .org-verify { font-size: 11px; color: var(--champagne); }
+
+  section { padding: 100px 60px; }
+  .section-label { display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--champagne); margin-bottom: 16px; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 4vw, 52px); font-weight: 700; line-height: 1.1; color: var(--emerald); margin-bottom: 16px; }
+  .section-sub { font-size: 16px; line-height: 1.75; color: var(--ink-mid); max-width: 560px; font-weight: 300; }
+
+  .problem-section { background: var(--emerald); color: white; position: relative; overflow: hidden; }
+  .problem-section::before { content: ''; position: absolute; top: -120px; right: -80px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(200,169,106,0.18) 0%, transparent 70%); pointer-events: none; }
+  .problem-section::after  { content: ''; position: absolute; bottom: -80px; left: -60px; width: 350px; height: 350px; background: radial-gradient(circle, rgba(184,123,90,0.1) 0%, transparent 70%); pointer-events: none; }
+  .problem-section .section-title { color: var(--champ-pale); }
+  .problem-section .section-sub { color: rgba(255,255,255,0.5); }
+  .problem-grid { display: grid; grid-template-columns: 1fr 1px 1fr; gap: 0 60px; margin-top: 60px; align-items: start; }
+  .problem-col h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; color: var(--champagne); margin-bottom: 24px; }
+  .problem-item { display: flex; gap: 16px; margin-bottom: 28px; }
+  .problem-icon { width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .problem-item p { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.6); padding-top: 8px; }
+  .problem-divider { background: rgba(200,169,106,0.15); align-self: stretch; }
+  .solution-banner { margin-top: 60px; padding: 32px 40px; background: rgba(200,169,106,0.1); border: 1px solid rgba(200,169,106,0.25); border-radius: 14px; display: flex; align-items: center; gap: 24px; }
+  .solution-banner-icon { font-size: 40px; }
+  .solution-banner h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; color: var(--champ-lt); margin-bottom: 6px; }
+  .solution-banner p { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.65; }
+
+  .hiw-section { background: var(--ivory); }
+  .tabs { display: flex; gap: 4px; margin: 48px 0 40px; background: rgba(200,169,106,0.1); border-radius: 10px; padding: 4px; width: fit-content; }
+  .tab { padding: 10px 28px; border-radius: 7px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--ink-soft); transition: all 0.2s; border: none; background: transparent; }
+  .tab.active { background: var(--emerald); color: var(--champ-pale); }
+  .tab:hover:not(.active) { color: var(--emerald); }
+  .hiw-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .hiw-step { background: var(--warm-white); border-radius: 14px; padding: 28px; border: 1px solid var(--border); position: relative; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
+  .hiw-step:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .step-num { font-family: 'Cormorant Garamond', serif; font-size: 64px; font-weight: 700; color: rgba(200,169,106,0.1); line-height: 1; position: absolute; top: 12px; right: 18px; pointer-events: none; }
+  .step-icon { width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg, var(--emerald), var(--emerald-lt)); display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 18px; }
+  .hiw-step h4 { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 700; color: var(--emerald); margin-bottom: 8px; }
+  .hiw-step p { font-size: 13px; line-height: 1.65; color: var(--ink-soft); }
+
+  .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 60px; }
+  .feature-card { background: var(--warm-white); border-radius: 18px; padding: 36px; border: 1px solid var(--border); transition: transform 0.2s, box-shadow 0.2s; }
+  .feature-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .feature-card.featured { background: var(--emerald); color: white; grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; border-color: transparent; }
+  .feature-icon { width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 20px; }
+  .fi-champ { background: rgba(200,169,106,0.15); }
+  .fi-em    { background: rgba(255,255,255,0.08); }
+  .feature-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; color: var(--emerald); margin-bottom: 10px; }
+  .feature-card.featured h3 { color: var(--champ-pale); font-size: 32px; }
+  .feature-card p { font-size: 14px; line-height: 1.75; color: var(--ink-soft); }
+  .feature-card.featured p { color: rgba(255,255,255,0.55); font-size: 15px; }
+  .feature-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .ftag { padding: 5px 14px; border-radius: 100px; font-size: 12px; font-weight: 500; background: rgba(200,169,106,0.1); color: var(--champagne); border: 1px solid rgba(200,169,106,0.2); }
+  .ftag.light { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.65); border-color: rgba(255,255,255,0.12); }
+
+  .trust-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 60px; }
+  .trust-card { background: var(--warm-white); border: 1px solid var(--border); border-radius: 14px; padding: 32px 28px; text-align: center; transition: box-shadow 0.2s; }
+  .trust-card:hover { box-shadow: var(--shadow-lg); }
+  .trust-card-icon { font-size: 36px; margin-bottom: 16px; }
+  .trust-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 700; color: var(--emerald); margin-bottom: 10px; }
+  .trust-card p { font-size: 13px; color: var(--ink-soft); line-height: 1.65; }
+
+  .cta-section { background: var(--emerald); text-align: center; padding: 120px 60px; position: relative; overflow: hidden; }
+  .cta-section::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 700px; height: 700px; background: radial-gradient(circle, rgba(200,169,106,0.15) 0%, transparent 65%); pointer-events: none; }
+  .cta-section .section-label { color: var(--champ-lt); justify-content: center; }
+  .cta-section .section-title { color: var(--champ-pale); margin: 16px auto 20px; max-width: 700px; position: relative; z-index: 2; }
+  .cta-section .section-sub { color: rgba(255,255,255,0.45); margin: 0 auto 44px; text-align: center; font-weight: 300; position: relative; z-index: 2; }
+  .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 2; }
+  .btn-light { background: var(--champ-pale); color: var(--emerald); padding: 14px 32px; border-radius: 6px; font-weight: 600; font-size: 15px; text-decoration: none; transition: all 0.2s; }
+  .btn-light:hover { opacity: 0.9; transform: translateY(-2px); }
+  .btn-ghost { background: transparent; color: rgba(255,255,255,0.75); padding: 14px 32px; border-radius: 6px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1.5px solid rgba(255,255,255,0.2); transition: all 0.2s; }
+  .btn-ghost:hover { border-color: var(--champagne); color: var(--champ-lt); transform: translateY(-2px); }
+
+  footer { background: var(--emerald); padding: 64px 60px 40px; border-top: 1px solid rgba(200,169,106,0.12); }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 700; color: var(--champ-pale); margin-bottom: 12px; }
+  .footer-logo span { color: var(--champagne); }
+  .footer-tagline { font-size: 13px; color: rgba(255,255,255,0.35); line-height: 1.7; max-width: 260px; }
+  .footer-col h5 { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.25); margin-bottom: 18px; }
+  .footer-col a { display: block; text-decoration: none; font-size: 14px; color: rgba(255,255,255,0.45); margin-bottom: 10px; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--champagne); }
+  .footer-bottom { margin-top: 52px; padding-top: 24px; border-top: 1px solid rgba(200,169,106,0.1); display: flex; justify-content: space-between; align-items: center; }
+  .footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.25); }
+  .pakistan-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(200,169,106,0.1); border: 1px solid rgba(200,169,106,0.2); padding: 6px 14px; border-radius: 100px; font-size: 12px; color: rgba(255,255,255,0.45); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 120px 24px 60px; gap: 40px; }
+    .hero-visual { display: none; }
+    section { padding: 70px 24px; }
+    .problem-grid { grid-template-columns: 1fr; gap: 40px; }
+    .problem-divider { display: none; }
+    .hiw-grid { grid-template-columns: 1fr 1fr; }
+    .features-grid { grid-template-columns: 1fr; }
+    .feature-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+    .trust-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Gather<span>ly</span></div>
+  <div class="nav-links">
+    <a href="#events">Events</a>
+    <a href="#jobs">Jobs</a>
+    <a href="#how">How it works</a>
+    <a href="#trust">Trust</a>
+    <a href="#org" class="nav-cta">For Organizations</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content" style="position:relative;z-index:2">
+    <div class="hero-eyebrow">✦ Now launching in Pakistan</div>
+    <h1>Christian Events &amp; Jobs<em>in one place.</em></h1>
+    <div class="hero-student-line">For students, young professionals, and everyone seeking to grow</div>
+    <p class="hero-sub">Events and opportunities once limited to small circles can now reach <strong>everyone.</strong> Discover conferences, trainings, and roles in your city.</p>
+    <div class="hero-btns">
+      <a href="#events" class="btn-primary">Explore Events</a>
+      <a href="#org" class="btn-outline">Post as Org →</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">50<span>+</span></div><div class="stat-label">Organizations</div></div>
+      <div><div class="stat-num">12<span>+</span></div><div class="stat-label">Cities</div></div>
+      <div><div class="stat-num">1<span>k+</span></div><div class="stat-label">Users</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card-stack">
+      <div class="hcard hcard-main">
+        <div class="card-badge badge-event"><div class="card-dot"></div>Event · Lahore</div>
+        <h4>National Youth Conference 2025</h4>
+        <p>Three days of worship, teaching, and community for young believers.</p>
+        <div class="card-meta">
+          <div class="card-meta-item">📅 Mar 15–17</div>
+          <div class="card-meta-item">📍 Lahore, PK</div>
+        </div>
+        <div class="card-footer">
+          <div class="avatar-row">
+            <div class="avatar">A</div><div class="avatar b">S</div><div class="avatar c">M</div>
+          </div>
+          <button class="join-btn">Request to Join</button>
+        </div>
+      </div>
+      <div class="hcard hcard-job">
+        <div class="card-badge badge-job"><div class="card-dot"></div>Job · Full-time</div>
+        <h4>Youth Pastor</h4>
+        <p>Lead the youth ministry at Grace Community Church, Islamabad.</p>
+        <div class="org-row">
+          <div class="org-icon">⛪</div>
+          <div><div class="org-name">Grace Community</div><div class="org-verify">✦ Verified Org</div></div>
+        </div>
+        <div class="card-footer">
+          <span style="font-size:12px;color:var(--ink-soft)">Islamabad · PKR 45k</span>
+          <button class="join-btn">Apply</button>
+        </div>
+      </div>
+      <div class="hcard hcard-mini">
+        <div class="card-badge badge-new"><div class="card-dot"></div>New</div>
+        <h4>Worship Night</h4>
+        <p style="font-size:12px;color:var(--ink-soft)">Karachi · Apr 5 · Free entry</p>
+        <button class="join-btn" style="margin-top:12px;width:100%">View Details</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="problem-section" id="about">
+  <div class="section-label" style="color:var(--champagne)">The Problem</div>
+  <h2 class="section-title">Why events stay<br>within small circles</h2>
+  <p class="section-sub">Great things are happening — conferences, trainings, job openings — but most people never hear about them.</p>
+  <div class="problem-grid">
+    <div class="problem-col reveal">
+      <h3>📢 Organizations face:</h3>
+      <div class="problem-item"><div class="problem-icon">🔒</div><p>Events only reach existing WhatsApp groups and personal contacts with no way to grow beyond the inner circle.</p></div>
+      <div class="problem-item"><div class="problem-icon">📉</div><p>Jobs and volunteer roles go unfilled because the right people simply never see them.</p></div>
+      <div class="problem-item"><div class="problem-icon">🌐</div><p>No central platform means organizations must rely on word-of-mouth and manual outreach every time.</p></div>
+    </div>
+    <div class="problem-divider"></div>
+    <div class="problem-col reveal reveal-delay-1">
+      <h3>🙋 People face:</h3>
+      <div class="problem-item"><div class="problem-icon">🔍</div><p>No single place to discover events — people miss out simply because they're not in the right group.</p></div>
+      <div class="problem-item"><div class="problem-icon">📍</div><p>Can't filter by city or type — everything is scattered across different platforms and accounts.</p></div>
+      <div class="problem-item"><div class="problem-icon">⏰</div><p>Find out about events only after they happen, when a friend mentions it later.</p></div>
+    </div>
+  </div>
+  <div class="solution-banner reveal reveal-delay-2">
+    <div class="solution-banner-icon">✦</div>
+    <div>
+      <h3>Gatherly bridges this gap</h3>
+      <p>One platform where organizations post publicly, users discover locally, and opportunities flow freely beyond the usual circles.</p>
+    </div>
+  </div>
+</section>
+
+<section class="hiw-section" id="how">
+  <div class="section-label">How it works</div>
+  <h2 class="section-title">Simple from<br>every angle</h2>
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(this,'user')">For Users</button>
+    <button class="tab" onclick="switchTab(this,'org')">For Organizations</button>
+  </div>
+  <div id="tab-user" class="hiw-grid">
+    <div class="hiw-step reveal"><div class="step-num">01</div><div class="step-icon">🌍</div><h4>Select your city</h4><p>Choose your country and city to see what's happening near you. Pakistan and beyond.</p></div>
+    <div class="hiw-step reveal reveal-delay-1"><div class="step-num">02</div><div class="step-icon">🔎</div><h4>Browse &amp; filter</h4><p>Switch between Events and Jobs. Filter by type — conferences, youth, trainings, worship, church roles, NGOs, volunteer.</p></div>
+    <div class="hiw-step reveal reveal-delay-2"><div class="step-num">03</div><div class="step-icon">📩</div><h4>Send a request</h4><p>Apply to jobs or request to join events. Your details stay private until the org approves.</p></div>
+    <div class="hiw-step reveal reveal-delay-3"><div class="step-num">04</div><div class="step-icon">✅</div><h4>Get approved</h4><p>Receive confirmation and full event details. Stay connected with the organizing team.</p></div>
+  </div>
+  <div id="tab-org" class="hiw-grid" style="display:none">
+    <div class="hiw-step reveal"><div class="step-num">01</div><div class="step-icon">🏢</div><h4>Get verified</h4><p>Submit your organization for a quick verification process. Only legitimate orgs can post.</p></div>
+    <div class="hiw-step reveal reveal-delay-1"><div class="step-num">02</div><div class="step-icon">📋</div><h4>Post events &amp; jobs</h4><p>Upload events or job listings with details, location, and dates. Set them public or invite-only.</p></div>
+    <div class="hiw-step reveal reveal-delay-2"><div class="step-num">03</div><div class="step-icon">📥</div><h4>Receive applications</h4><p>People from beyond your usual network discover and request to join. Review each request easily.</p></div>
+    <div class="hiw-step reveal reveal-delay-3"><div class="step-num">04</div><div class="step-icon">🤝</div><h4>Approve &amp; connect</h4><p>Accept or decline requests and communicate directly with approved participants.</p></div>
+  </div>
+</section>
+
+<section id="events" style="background:var(--pearl)">
+  <div class="section-label">Platform Features</div>
+  <h2 class="section-title">Everything you<br>need, nothing you don't</h2>
+  <div class="features-grid">
+    <div class="feature-card featured reveal">
+      <div>
+        <div class="feature-icon fi-em">📅</div>
+        <h3>Events System</h3>
+        <p>Browse local conferences, youth meetups, worship nights, and trainings. Filter by your city and availability. Request to join privately — your data only unlocks after approval.</p>
+        <div class="feature-tags">
+          <span class="ftag light">Conferences</span><span class="ftag light">Youth Events</span><span class="ftag light">Trainings</span><span class="ftag light">Worship Nights</span><span class="ftag light">Public &amp; Private</span>
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,0.04);border-radius:14px;padding:24px;border:1px solid rgba(255,255,255,0.08)">
+        <div style="font-size:11px;color:rgba(255,255,255,0.35);margin-bottom:18px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Upcoming in Lahore</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="background:rgba(255,255,255,0.06);border-radius:10px;padding:14px;display:flex;justify-content:space-between;align-items:center">
+            <div><div style="font-size:14px;font-weight:600;color:white">National Youth Conference</div><div style="font-size:12px;color:rgba(255,255,255,0.35);margin-top:2px">Mar 15–17 · 3 days</div></div>
+            <div style="background:var(--champagne);color:var(--emerald);font-size:11px;font-weight:700;padding:5px 14px;border-radius:100px">Join</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.06);border-radius:10px;padding:14px;display:flex;justify-content:space-between;align-items:center">
+            <div><div style="font-size:14px;font-weight:600;color:white">Leadership Training</div><div style="font-size:12px;color:rgba(255,255,255,0.35);margin-top:2px">Apr 2 · 1 day</div></div>
+            <div style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.65);font-size:11px;font-weight:700;padding:5px 14px;border-radius:100px">View</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.06);border-radius:10px;padding:14px;display:flex;justify-content:space-between;align-items:center">
+            <div><div style="font-size:14px;font-weight:600;color:white">Women's Prayer Retreat</div><div style="font-size:12px;color:rgba(255,255,255,0.35);margin-top:2px">Apr 20–21 · Weekend</div></div>
+            <div style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.65);font-size:11px;font-weight:700;padding:5px 14px;border-radius:100px">View</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="feature-card reveal" id="jobs">
+      <div class="feature-icon fi-champ">💼</div>
+      <h3>Jobs System</h3>
+      <p>Church roles, NGO positions, and volunteer opportunities posted by verified organizations. Apply directly from the platform with a clean, simple process.</p>
+      <div class="feature-tags"><span class="ftag">Church Jobs</span><span class="ftag">NGO Roles</span><span class="ftag">Volunteer</span><span class="ftag">Part-time</span></div>
+    </div>
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="feature-icon fi-champ">📍</div>
+      <h3>City-First Discovery</h3>
+      <p>Everything organized by Country → City. See only what's relevant where you are. Starting from Pakistan, growing globally.</p>
+      <div class="feature-tags"><span class="ftag">Pakistan → City</span><span class="ftag">Global expansion</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="trust" style="background:var(--ivory)">
+  <div class="section-label">Trust &amp; Safety</div>
+  <h2 class="section-title">Built on<br>trust from day one</h2>
+  <p class="section-sub">Fake posts aren't tolerated. User data is protected. Organizations are verified before they can post anything.</p>
+  <div class="trust-row">
+    <div class="trust-card reveal"><div class="trust-card-icon">🏛️</div><h4>Verified Organizations</h4><p>Every church, NGO, or group must pass verification before posting. No anonymous listings.</p></div>
+    <div class="trust-card reveal reveal-delay-1"><div class="trust-card-icon">🔐</div><h4>Data Protected</h4><p>Your personal details are only shared with an organization after they approve your request.</p></div>
+    <div class="trust-card reveal reveal-delay-2"><div class="trust-card-icon">🚫</div><h4>No Fake Posts</h4><p>Strict moderation ensures every event and job is real, relevant, and posted by a legitimate entity.</p></div>
+  </div>
+</section>
+
+<section class="cta-section" id="org">
+  <div class="section-label">Get started</div>
+  <h2 class="section-title">Ready to reach<br>beyond your circle?</h2>
+  <p class="section-sub">Whether you're looking for an event or posting one — Gatherly is the platform built for the Christian community in Pakistan.</p>
+  <div class="cta-btns">
+    <a href="#" class="btn-light">Explore as User</a>
+    <a href="#" class="btn-ghost">Join as Organization →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Gather<span>ly</span></div>
+      <p class="footer-tagline">Bridging the gap between Christian organizations and the people they want to reach.</p>
+    </div>
+    <div class="footer-col"><h5>Platform</h5><a href="#">Events</a><a href="#">Jobs</a><a href="#">Cities</a><a href="#">Organizations</a></div>
+    <div class="footer-col"><h5>Company</h5><a href="#">About</a><a href="#">Blog</a><a href="#">Contact</a></div>
+    <div class="footer-col"><h5>Legal</h5><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Gatherly. All rights reserved.</p>
+    <div class="pakistan-badge">🇵🇰 Starting from Pakistan</div>
+  </div>
+</footer>
+
+<script>
+function switchTab(btn, tab) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-user').style.display = tab === 'user' ? 'grid' : 'none';
+  document.getElementById('tab-org').style.display  = tab === 'org'  ? 'grid' : 'none';
+}
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
